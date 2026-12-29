@@ -1,0 +1,278 @@
+{
+ "updated": "2026-12-29",
+ "passed": [
+  "test_train_bpe",
+  "test_train_bpe_special_tokens",
+  "test_train_bpe_speed"
+ ],
+ "stations": [
+  {
+   "name": "BPE training",
+   "tests": [
+    "test_train_bpe_speed",
+    "test_train_bpe",
+    "test_train_bpe_special_tokens"
+   ]
+  },
+  {
+   "name": "Tokenizer",
+   "tests": [
+    "test_roundtrip_empty",
+    "test_empty_matches_tiktoken",
+    "test_roundtrip_single_character",
+    "test_single_character_matches_tiktoken",
+    "test_roundtrip_single_unicode_character",
+    "test_single_unicode_character_matches_tiktoken",
+    "test_roundtrip_ascii_string",
+    "test_ascii_string_matches_tiktoken",
+    "test_roundtrip_unicode_string",
+    "test_unicode_string_matches_tiktoken",
+    "test_roundtrip_unicode_string_with_special_tokens",
+    "test_unicode_string_with_special_tokens_matches_tiktoken",
+    "test_overlapping_special_tokens",
+    "test_address_roundtrip",
+    "test_address_matches_tiktoken",
+    "test_german_roundtrip",
+    "test_german_matches_tiktoken",
+    "test_tinystories_sample_roundtrip",
+    "test_tinystories_matches_tiktoken",
+    "test_encode_special_token_trailing_newlines",
+    "test_encode_special_token_double_newline_non_whitespace",
+    "test_encode_iterable_tinystories_sample_roundtrip",
+    "test_encode_iterable_tinystories_matches_tiktoken"
+   ]
+  },
+  {
+   "name": "Basic layers",
+   "tests": [
+    "test_linear",
+    "test_embedding"
+   ]
+  },
+  {
+   "name": "Norm and SwiGLU",
+   "tests": [
+    "test_rmsnorm",
+    "test_silu_matches_pytorch",
+    "test_swiglu"
+   ]
+  },
+  {
+   "name": "RoPE",
+   "tests": [
+    "test_rope"
+   ]
+  },
+  {
+   "name": "Attention",
+   "tests": [
+    "test_softmax_matches_pytorch",
+    "test_scaled_dot_product_attention",
+    "test_4d_scaled_dot_product_attention",
+    "test_multihead_self_attention",
+    "test_multihead_self_attention_with_rope"
+   ]
+  },
+  {
+   "name": "Full model",
+   "tests": [
+    "test_transformer_block",
+    "test_transformer_lm",
+    "test_transformer_lm_truncated_input"
+   ]
+  },
+  {
+   "name": "Loss",
+   "tests": [
+    "test_cross_entropy"
+   ]
+  },
+  {
+   "name": "AdamW",
+   "tests": [
+    "test_adamw",
+    "test_get_lr_cosine_schedule",
+    "test_gradient_clipping"
+   ]
+  },
+  {
+   "name": "Training loop",
+   "tests": [
+    "test_get_batch",
+    "test_checkpointing"
+   ]
+  }
+ ],
+ "plan": [
+  {
+   "date": "2026-12-23",
+   "task": "Text as bytes: the Unicode problems, then count word pieces in a tiny text"
+  },
+  {
+   "date": "2026-12-25",
+   "task": "BPE training from memory"
+  },
+  {
+   "date": "2026-12-26",
+   "task": "Parallel pre-tokenization"
+  },
+  {
+   "date": "2026-12-27",
+   "task": "Profile pre-tokenization, first BPE merge"
+  },
+  {
+   "date": "2026-12-28",
+   "task": "BPE training passes its tests"
+  },
+  {
+   "date": "2026-12-29",
+   "task": "Fast BPE training: same merges, much faster"
+  },
+  {
+   "date": "2026-12-30",
+   "task": "Tokenizer: encode and decode"
+  },
+  {
+   "date": "2026-12-31",
+   "task": "Tokenizer: special tokens and streaming, all tests green"
+  },
+  {
+   "date": "2027-01-01",
+   "task": "Train the tokenizer on TinyStories, encode the dataset"
+  },
+  {
+   "date": "2027-01-02",
+   "task": "Rebuild BPE training from a blank file"
+  },
+  {
+   "date": "2027-01-03",
+   "task": "Linear, Embedding and RMSNorm"
+  },
+  {
+   "date": "2027-01-04",
+   "task": "SiLU, SwiGLU and softmax"
+  },
+  {
+   "date": "2027-01-05",
+   "task": "Rotary position embeddings"
+  },
+  {
+   "date": "2027-01-06",
+   "task": "Attention, then multi-head attention"
+  },
+  {
+   "date": "2027-01-07",
+   "task": "Transformer block and the full model"
+  },
+  {
+   "date": "2027-01-08",
+   "task": "Count every parameter and FLOP, rebuild attention from memory"
+  },
+  {
+   "date": "2027-01-09",
+   "task": "Cross-entropy, SGD and learning rates"
+  },
+  {
+   "date": "2027-01-10",
+   "task": "AdamW, warmup schedule, gradient clipping"
+  },
+  {
+   "date": "2027-01-11",
+   "task": "Batches, checkpoints, training loop: 46 of 46"
+  },
+  {
+   "date": "2027-01-12",
+   "task": "Overfit a single batch, set up experiment logs"
+  },
+  {
+   "date": "2027-01-13",
+   "task": "Train on TinyStories, sweep the learning rate"
+  },
+  {
+   "date": "2027-01-14",
+   "task": "Generate the first stories"
+  },
+  {
+   "date": "2027-01-15",
+   "task": "Rebuild AdamW from a blank file, try batch sizes"
+  },
+  {
+   "date": "2027-01-16",
+   "task": "Ablations: remove the norm, the positions, the gate"
+  },
+  {
+   "date": "2027-01-17",
+   "task": "Write everything up, publish the module post"
+  },
+  {
+   "date": "2027-01-18",
+   "task": "Catch up, or open Assignment 2"
+  }
+ ],
+ "log": [
+  {
+   "day": 1,
+   "date": "2026-12-23",
+   "minutes": 75,
+   "did": "Started with tokenization: Unicode, why people use it, the different encodings, and BPE training by hand.",
+   "learned": "Going over the entire corpus again for every merge isn't feasible when the corpus is big, so we pre-tokenize first."
+  },
+  {
+   "day": 2,
+   "date": "2026-12-25",
+   "minutes": 10,
+   "did": "BPE training from memory on a blank page.",
+   "learned": "The rebuild showed what I still had to look up."
+  },
+  {
+   "day": 3,
+   "date": "2026-12-26",
+   "minutes": 165,
+   "did": "Section 2.5: chunk the file at <|endoftext|>, split on special tokens, pre-tokenize in parallel.",
+   "learned": "Each worker returns its own counts and they're added at the end, so there's no shared dict to fight over."
+  },
+  {
+   "day": 4,
+   "date": "2026-12-27",
+   "minutes": 210,
+   "did": "Timed and profiled pre-tokenization with py-spy, then wrote the first BPE merge step on the toy corpus.",
+   "learned": "The regex takes 2/3 of pre-tokenization time. It runs in C, so the fix is more cores."
+  },
+  {
+   "day": 5,
+   "date": "2026-12-28",
+   "minutes": 215,
+   "did": "Finished slow BPE training: the merge loop, the vocab, the real function. All 3 BPE tests pass. Trained it on all of TinyStories in 7 min 15 s. Started the fast version.",
+   "learned": "2.2 GB of TinyStories has only 59,933 unique words. The fast version counts pairs once, then updates only the counts that change, with a lookup from each pair to the words it's in."
+  },
+  {
+   "day": 6,
+   "date": "2026-12-29",
+   "minutes": 275,
+   "did": "Fast BPE training: only the words with the winning pair change, and the counts and the pair-to-words lookup are updated in the same loop. Same merges as the slow version, all 3 tests pass. TinyStories in 72 s instead of 7 min 15 s.",
+   "learned": "I wanted to update only the neighbours of each merge, but it got very complicated (a pair twice in a word, like stst). Taking away the old word's pairs and adding the new word's pairs was much easier."
+  }
+ ],
+ "course": [
+  [
+   "Basics",
+   "Tokenizer, Transformer, optimizer, a first trained model"
+  ],
+  [
+   "Systems",
+   "Profiling, a FlashAttention2 kernel, distributed training"
+  ],
+  [
+   "Scaling",
+   "What each part does, and fitting a scaling law"
+  ],
+  [
+   "Data",
+   "Raw Common Crawl into training data"
+  ],
+  [
+   "Alignment",
+   "Fine-tuning and reinforcement learning for reasoning"
+  ]
+ ]
+}

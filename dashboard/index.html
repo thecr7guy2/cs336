@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CS336 from scratch</title>
+<meta name="claude:search" content="A public progress board for working through Stanford's CS336, Language Modeling from Scratch. A metro-style line shows each part of a language model as a station that fills in when its tests pass, above a day-by-day plan and a daily log. Also known as a study tracker, learning log or build-in-public dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0c0e,#f4f6f8);--soft:light-dark(#5a6068,#a3abb5);--rail:light-dark(#cfe0ff,#1c3768);--blue:light-dark(#0a5cff,#5b93ff);--rule:light-dark(#dfe2e6,#2a3038);--red:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin-bottom:20px}
+.sub{color:var(--soft);margin-top:10px}
+#map{display:block;width:100%;margin-top:28px}
+#map text{fill:var(--ink);font:600 14px Figtree,system-ui,sans-serif;text-anchor:middle}#map .n{fill:var(--soft);font-weight:400;font-size:13px}
+.today{background:#0a5cff;color:#fff}.today h2{font-size:clamp(24px,3.4vw,36px);margin:4px 0 0;max-width:26ch}
+ol{list-style:none;padding:0;margin:0}
+#days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 28px}
+#days li{border-top:1px solid var(--rule);padding:12px 0 16px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+i{width:22px;height:22px;border-radius:50%;border:4px solid var(--rail);margin-top:2px}
+.done i{background:var(--blue);border-color:var(--blue)}.now i{border-color:var(--red)}
+small{font-size:14px;color:var(--soft);display:block}
+#log li{border-top:1px solid var(--rule);padding:18px 0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px}
+#log p+p{margin-top:6px;color:var(--soft)}
+#course li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:16px;padding:10px 0}#course b{display:block;font-size:19px}#course span{border-radius:7px}
+@media(max-width:600px){#log li{grid-template-columns:1fr;gap:4px}}
+</style></head><body>
+<header class="band"><h1 id="title">Building a language model from scratch</h1>
+<p class="sub">Working through Stanford's <a href="https://cs336.stanford.edu/" style="color:inherit">CS336</a>, one day at a time. A station fills in only when its code passes the course's own tests.</p>
+<svg id="map" role="img" aria-label="Progress through Assignment 1"></svg></header>
+<section class="band today"><p id="when">Loading today's task</p><h2 id="task"></h2></section>
+<section class="band"><h2>Daily log</h2><ol id="log"></ol></section>
+<section class="band"><h2>The first 26 days</h2><ol id="days"></ol></section>
+<section class="band"><h2>The whole course</h2><ol id="course"></ol><p class="sub" id="upd"></p></section>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+let D;
+function draw(){
+ if(!D)return;const W=$('map').clientWidth,cols=W>900?6:W>540?4:3,b=W>540?76:52,m=b+8,step=(W-2*m)/(cols-1),rh=118,k=26;
+ const ok=new Set(D.passed),st=D.stations.map(s=>({n:s.name,t:s.tests.length,p:s.tests.filter(t=>ok.has(t)).length}));
+ st.push({n:'First story',t:0,p:0});
+ const at=st.map((s,i)=>{const r=Math.floor(i/cols),c=i%cols;return{x:m+(r%2?cols-1-c:c)*step,y:30+r*rh,r}});
+ const seg=(a,c)=>{if(a.r===c.r)return`M${a.x} ${a.y}L${c.x} ${c.y}`;const s=a.r%2?-1:1;return`M${a.x} ${a.y}h${s*(b-k)}l${s*k} ${k}V${c.y-k}l${-s*k} ${k}H${c.x}`};
+ let h='';
+ const full=s=>s.t>0&&s.p===s.t;
+ for(let i=1;i<st.length;i++)h+=`<path d="${seg(at[i-1],at[i])}" fill="none" stroke="var(--${full(st[i-1])?'blue':'rail'})" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const next=st.findIndex(s=>!full(s));
+ st.forEach((s,i)=>{const{x,y}=at[i];h+=`<circle cx="${x}" cy="${y}" r="15" fill="var(--${full(s)?'blue':'bg'})" stroke="var(--${i===next?'red':full(s)?'blue':'ink'})" stroke-width="5"/>`;
+  const w=s.n.split(' '),l=step<180&&s.n.length>11?[w.slice(0,-1).join(' '),w.at(-1)]:[s.n];
+  l.forEach((q,k)=>h+=`<text x="${x}" y="${y+38+k*17}">${esc(q)}</text>`);
+  h+=`<text class="n" x="${x}" y="${y+38+l.length*17}">${s.t?s.p+' of '+s.t+(s.t>1?' tests':' test'):'trained model'}</text>`});
+ $('map').setAttribute('height',30+(at.at(-1).r)*rh+84);$('map').innerHTML=h;
+}
+fetch('progress.json').then(r=>r.json()).then(d=>{D=d;
+ const total=d.stations.flatMap(s=>s.tests),ok=new Set(d.passed),n=total.filter(t=>ok.has(t)).length;
+ $('title').textContent=`${n} of ${total.length} tests passing on a language model built from scratch`;
+ const by=Object.fromEntries(d.log.map(l=>[l.day,l])),k=d.plan.findIndex((p,i)=>!by[i+1]);
+ if(k<0){$('when').textContent='First 26 days';$('task').textContent='All done'}
+ else{$('when').textContent=`Up next: day ${k+1}`;$('task').textContent=d.plan[k].task}
+ $('days').innerHTML=d.plan.map((p,i)=>`<li class="${by[i+1]?'done':i===k?'now':''}"><i></i><div>${esc(p.task)}<small>Day ${i+1}, ${by[i+1]?'done '+fmt(by[i+1].date):fmt(p.date)}</small></div></li>`).join('');
+ $('log').innerHTML=d.log.length?[...d.log].reverse().map(l=>`<li><div><b>Day ${esc(l.day)}</b><small>${fmt(l.date)}, ${esc(l.minutes)} min</small></div><div><p>${esc(l.did)}</p><p>${esc(l.learned)}</p></div></li>`).join(''):'<li><b>Day 1</b><p>The first entry goes here when day 1 is done.</p></li>';
+ const col=['var(--blue)','#e6261f','#ffb400','#00a05a','var(--ink)'];
+ $('course').innerHTML=d.course.map((c,i)=>`<li><span style="background:${col[i]}"></span><div><b>Assignment ${i+1}: ${esc(c[0])}</b>${esc(c[1])}</div></li>`).join('');
+ $('upd').textContent='Last updated '+fmt(d.updated)+'.';
+ draw();new ResizeObserver(draw).observe($('map'));
+}).catch(()=>{$('when').textContent='The progress data did not load. Refresh to try again.'});
+}</script></body></html>

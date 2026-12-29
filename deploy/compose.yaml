@@ -1,0 +1,8 @@
+# Static site for the CS336 dashboard. Bound to localhost; the public route goes in front of it.
+name: cs336
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:${CS336_PORT:-8336}:80"]
+    volumes: ["./site:/usr/share/nginx/html:ro"]

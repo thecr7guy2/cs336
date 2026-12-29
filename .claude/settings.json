@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": ["Edit(/a1-basics/cs336_basics/**)", "Edit(/a1-basics/tests/**)"]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/log_prompt.py\""}]}
+    ]
+  }
+}

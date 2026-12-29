@@ -1,0 +1,13 @@
+prompts/
+chatlog/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+a1-basics/data/
+*.pt
+*.npy
+wandb/
+tools/.host
+CLAUDE.local.md
+a1-basics/profile.svg
