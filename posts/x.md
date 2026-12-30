@@ -28,6 +28,6 @@ I first tried updating only the neighbours. "stst" broke it.
 
 ## Day 7 (Dec 30), not posted yet
 
-Day 7 of CS336: my BPE tokenizer now gives exactly the same ids as GPT-2's tokenizer in every comparison test. 26/46.
+Day 7 of CS336: my BPE encoder, loaded with GPT-2's merges, gives exactly the same ids as GPT-2's own tokenizer on every test. 26/46.
 
 Best bug: decoding token by token turned 😊 into ����. An emoji is 4 bytes, and one byte alone isn't a character. Join the bytes first, then decode.
