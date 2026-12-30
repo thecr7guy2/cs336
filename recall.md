@@ -23,3 +23,10 @@ Misconceptions to re-test: a pair's count is over all words, not one; without pr
 
 Misconceptions from 2026-12-29: in Python, `and` checks left to right, so the length check must come before `i[j+1]`; after a match
 the next position is j+2 (aaa with (a,a) merges once); a plain dict needs `key in d` before reading, a Counter does not.
+
+Misconceptions from 2026-12-30 (tokenizer), re-ask later: decode uses vocab (id -> bytes), encode uses reverse vocab (bytes -> id);
+why `.encode("utf-8")` before the loop (str has no bytes, looping over a str gives characters, `bytes(['t'])` crashes; `'t' != b't'`);
+why bytes at all (256 start tokens cover any text, nothing unknown); merges applied in training order (`the` with (h,e) before (t,h) -> [t, he]).
+merges is a list of pairs (tuples), not a dict: no .items(), use enumerate for index + pair.
+Repeat (Dec 29 and 30): read i+1 only after the length check; a 2-tuple pair is read with [0] and [1], not [i].
+decode: join all bytes first, then .decode once; decoding token by token turns a multi-byte character (emoji = 4 bytes) into ����. Also: do not overwrite the caller's list.

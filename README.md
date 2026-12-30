@@ -6,13 +6,13 @@ scaling, data and alignment.
 
 ## Progress
 
-**Assignment 1 (basics): 3 of 46 tests passing.**
+**Assignment 1 (basics): 26 of 46 tests passing.**
 
 | part | tests | status |
 |---|---|---|
 | BPE training | 3 | ✅ done |
-| Tokenizer: encode and decode | 23 | next |
-| Linear, Embedding | 2 | |
+| Tokenizer: encode and decode | 23 | ✅ done (2 memory tests run on Linux only) |
+| Linear, Embedding | 2 | next |
 | RMSNorm, SiLU, SwiGLU | 3 | |
 | RoPE | 1 | |
 | Softmax, attention, multi-head attention | 5 | |
@@ -34,13 +34,16 @@ BPE tokenizer trained on TinyStories (2.2 GB of text, vocabulary 10,000):
 
 Both versions produce exactly the same 9,743 merges.
 
+The fast version on the OpenWebText sample (11 GB, vocabulary 32,000): 4 h 24 min, peak memory 8.3 GB, almost all of it in
+the merges, on one core.
+
 Things that surprised me along the way:
 
 - 2.2 GB of stories has only 59,933 unique words. BPE loops over those, not over the text.
 - The pre-tokenization regex takes about two thirds of pre-tokenization time. It runs in C, so the fix is more cores, not faster Python.
 - My first fast version updated only the neighbours of each merge. Words with the pair twice in a row, like `stst` or `aaaa`, broke it.
   Taking away the old word's pair counts and adding the new word's was simpler and correct by construction.
-- The longest token learned is ` accomplishment`.
+- The longest TinyStories token is ` accomplishment`.
 
 ## What's here
 
@@ -50,6 +53,7 @@ a1-basics/            Assignment 1: Stanford's starter code and tests
     pretokenization.py   parallel pre-tokenization, split at <|endoftext|>
     train_bpe_slow.py    the reference version: simple, used to check the fast one
     train_bpe.py         the fast version
+    tokenizer.py         encode and decode with the trained merges
 notes/                notes per assignment, in the order things were built
 dashboard/            source of my progress page
 tools/score.py        runs the tests and updates the scoreboard
@@ -63,6 +67,7 @@ Needs [uv](https://github.com/astral-sh/uv).
 ```sh
 cd a1-basics
 uv run pytest tests/test_train_bpe.py      # the BPE tests
+uv run pytest tests/test_tokenizer.py      # the tokenizer tests
 uv run pytest                              # everything (most still fail: not built yet)
 ```
 
