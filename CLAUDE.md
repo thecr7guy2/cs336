@@ -9,7 +9,7 @@ Day 7 (Wed Dec 30, 2026) is closed, about 175 minutes (02:39 to 05:33). Total so
 - Done: tokenizer in `cs336_basics/tokenizer.py` (`Tokenizer`): `pretok` splits on special tokens (longest first) and pre-tokenizes,
   `get_final_merges` merges by lowest rank (`merges_dict`), `encode`, `encode_iterable`, `decode` (joins bytes, then decodes once).
   Adapter wired; all 23 tokenizer tests pass (2 memory tests skipped on macOS). 26 of 46. OWT 32k BPE done: 4 h 24 min, 8.3 GB peak,
-  saved as `data/owl_vocab.pkl`, `data/owl_merges.pkl`. Work is on branch `day-7-tokenizer`, not merged or pushed.
+  saved as `data/owl_vocab.pkl`, `data/owl_merges.pkl`. Merged into main and pushed.
 - Next (Sai's request): a question-and-answer session on the tokenizer. Sai asks, Claude reviews, important points go to Notion.
   First ask the recall question skipped at `/done`: how does `encode` turn "the cat" into ids. Fast-version rebuild is overdue (was Dec 30).
 - Open: `from_files` (not tested), handout 2.7 experiments, OWT longest token and why. Day 1, 5, 6, 7 tweets drafted in `posts/x.md`.
