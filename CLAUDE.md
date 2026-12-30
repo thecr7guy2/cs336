@@ -5,13 +5,14 @@ This is a standalone fresh start: never read, import or refer to material from a
 This folder, `~/Documents/Projects/cs336`, is the only CS336 project. Start Claude here so prompts are recorded.
 
 ## Where we are
-Day 6 (Tue Dec 29, 2026) is closed, about 275 minutes. Total so far about 15 h 50 min. Next is day 7 (Wed Dec 30). `/done` updates this section.
-- Done: fast BPE training in `train_bpe.py` (`train_bpe`, one loop `change_dicts` updates freq dict, counts and pair → words).
-  Same merges as the slow version (toy, corpus.en, TinyStories valid 2k). 3 of 46 pass with the adapter on `train_bpe.train_bpe`.
-  TinyStories train 10k: 72 s (slow 7 min 15 s). Vocab and merges saved as `data/vocab.pkl`, `data/merges.pkl`.
-- Next: the tokenizer, encode and decode (handout 2.6). Rebuild due Dec 30: the fast version, what changes in each dict per merge.
-- Open: OWT sample downloaded (`data/owt_train.txt` 11 GB, `owt_valid.txt`); `train_bpe_expts_owt` (32k vocab) later, Sai's guess of
-  unique words pending. Deliverable answers: longest token ` accomplishment` and why, time and peak memory. Day 1, 5, 6 tweets drafted in `posts/x.md`.
+Day 7 (Wed Dec 30, 2026) is closed, about 175 minutes (02:39 to 05:33). Total so far about 18 h 45 min. Next is day 8 (Thu Dec 31). `/done` updates this section.
+- Done: tokenizer in `cs336_basics/tokenizer.py` (`Tokenizer`): `pretok` splits on special tokens (longest first) and pre-tokenizes,
+  `get_final_merges` merges by lowest rank (`merges_dict`), `encode`, `encode_iterable`, `decode` (joins bytes, then decodes once).
+  Adapter wired; all 23 tokenizer tests pass (2 memory tests skipped on macOS). 26 of 46. OWT 32k BPE done: 4 h 24 min, 8.3 GB peak,
+  saved as `data/owl_vocab.pkl`, `data/owl_merges.pkl`. Work is on branch `day-7-tokenizer`, not merged or pushed.
+- Next (Sai's request): a question-and-answer session on the tokenizer. Sai asks, Claude reviews, important points go to Notion.
+  First ask the recall question skipped at `/done`: how does `encode` turn "the cat" into ids. Fast-version rebuild is overdue (was Dec 30).
+- Open: `from_files` (not tested), handout 2.7 experiments, OWT longest token and why. Day 1, 5, 6, 7 tweets drafted in `posts/x.md`.
 
 ## Who does what
 - Sai writes all assignment code. Claude never writes assignment code or pseudocode, and never edits

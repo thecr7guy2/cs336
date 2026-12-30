@@ -25,3 +25,9 @@ Day 6 of CS336: my BPE trainer on TinyStories went from 7 min 15 s to 72 s, same
 The trick: after a merge, only touch the words that contain the pair. Take away the old word's pair counts, add the new word's.
 
 I first tried updating only the neighbours. "stst" broke it.
+
+## Day 7 (Dec 30), not posted yet
+
+Day 7 of CS336: my BPE tokenizer now gives exactly the same ids as GPT-2's tokenizer in every comparison test. 26/46.
+
+Best bug: decoding token by token turned 😊 into ����. An emoji is 4 bytes, and one byte alone isn't a character. Join the bytes first, then decode.

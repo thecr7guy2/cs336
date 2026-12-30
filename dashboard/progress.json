@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "passed": [
   "test_address_matches_tiktoken",
   "test_address_roundtrip",
@@ -274,6 +274,13 @@
    "minutes": 275,
    "did": "Fast BPE training: only the words with the winning pair change, and the counts and the pair-to-words lookup are updated in the same loop. Same merges as the slow version, all 3 tests pass. TinyStories in 72 s instead of 7 min 15 s.",
    "learned": "I wanted to update only the neighbours of each merge, but it got very complicated (a pair twice in a word, like stst). Taking away the old word's pairs and adding the new word's pairs was much easier."
+  },
+  {
+   "day": 7,
+   "date": "2026-12-30",
+   "minutes": 175,
+   "did": "Finally completed the tokenizer with encode and decode. Encode merges each pre-token by lowest merge rank; special tokens stay whole; decode joins the bytes before turning them into text. All 23 tokenizer tests pass, 26 of 46 in total. OWT BPE (32k) finished: 4 h 24 min, 8.3 GB peak.",
+   "learned": "A lot of things wrong, but I also learnt stuff."
   }
  ],
  "course": [

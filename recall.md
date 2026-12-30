@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|
 | BPE training: start to stop, why pre-tokenize, the tie rule | 2026-12-23 | 2026-12-24 | 2026-12-26 | 2027-01-02 | 2027-01-22 |
 | BPE fast version: the three dicts, what changes per merge | 2026-12-29 | 2026-12-30 | 2027-01-01 | 2027-01-08 | 2027-01-28 |
+| Tokenizer: encode (special split, pre-tokenize, lowest-rank merges, ids) and decode (join bytes, then decode) | 2026-12-30 | 2026-12-31 | 2027-01-02 | 2027-01-09 | 2027-01-29 |
 
 Rebuilds done: BPE training on 2026-12-25 and 2026-12-28 (order right; start vocab, what repeats and the number of merges only on follow-up).
 BPE fast version, 2026-12-29 at /done: order right (winner's words from pair2words, then freq dict, counts, lookup in one loop). Missing: how
@@ -30,3 +31,6 @@ why bytes at all (256 start tokens cover any text, nothing unknown); merges appl
 merges is a list of pairs (tuples), not a dict: no .items(), use enumerate for index + pair.
 Repeat (Dec 29 and 30): read i+1 only after the length check; a 2-tuple pair is read with [0] and [1], not [i].
 decode: join all bytes first, then .decode once; decoding token by token turns a multi-byte character (emoji = 4 bytes) into ����. Also: do not overwrite the caller's list.
+
+Tokenizer, 2026-12-30 at /done: recall not done (Sai tired). Ask "how does encode turn 'the cat' into ids" first thing on Dec 31.
+Fast-version rebuild due Dec 30 not done; still due.
